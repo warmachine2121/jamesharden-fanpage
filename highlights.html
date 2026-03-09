@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HARDEN HIGHLIGHTS — The Beard's Best Moments</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --wine:#860038;--gold:#FDBB30;--navy:#041E42;
+      --dark:#080c10;--grey:#111418;--grey2:#1a1f26;
+      --light:#f4f0e8;--green:#22c55e;
+    }
+    body{background:var(--dark);color:var(--light);font-family:'Barlow',sans-serif;overflow-x:hidden}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.8rem 5vw;display:flex;align-items:center;justify-content:space-between;background:rgba(4,12,22,.93);backdrop-filter:blur(16px);border-bottom:1px solid rgba(253,187,48,.1)}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.1em;color:var(--gold);text-decoration:none}
+    .nav-back{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,240,232,.45);text-decoration:none;transition:color .2s}
+    .nav-back:hover{color:var(--gold)}
+
+    /* HERO */
+    .hero{margin-top:52px;padding:4.5rem 5vw 3rem;position:relative;overflow:hidden;text-align:center}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(134,0,56,.25) 0%,transparent 70%),var(--dark)}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(253,187,48,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(253,187,48,.02) 1px,transparent 1px);background-size:50px 50px}
+    .hero-c{position:relative;z-index:1}
+    .hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+    .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,12vw,8rem);line-height:.88;color:var(--light)}
+    .hero-title span{color:var(--gold)}
+    .hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:clamp(.85rem,2vw,1.1rem);letter-spacing:.18em;text-transform:uppercase;color:rgba(244,240,232,.35);margin-top:.8rem}
+    .hero-div{width:60px;height:3px;background:linear-gradient(to right,var(--gold),var(--wine));margin:1.2rem auto}
+    .hero-yt-note{display:inline-flex;align-items:center;gap:8px;background:rgba(255,0,0,.1);border:1px solid rgba(255,0,0,.25);color:rgba(244,240,232,.6);font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.2rem;margin-top:.5rem}
+    .yt-icon{color:#ff0000;font-size:1rem}
+
+    /* FILTER TABS */
+    .filter-wrap{padding:1.5rem 5vw;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:sticky;top:52px;z-index:50;background:rgba(8,12,16,.95);backdrop-filter:blur(10px);border-bottom:1px solid #1e2530}
+    .filter-btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;padding:.45rem 1rem;background:var(--grey);border:1px solid #1e2530;color:rgba(244,240,232,.45);cursor:pointer;transition:all .2s}
+    .filter-btn:hover{border-color:var(--gold);color:var(--gold)}
+    .filter-btn.active{background:var(--wine);border-color:var(--wine);color:#fff}
+
+    /* GRID */
+    .grid-section{padding:2.5rem 5vw 5rem}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,3rem);line-height:.95;margin-bottom:1.8rem}
+
+    .highlights-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+
+    /* HIGHLIGHT CARD */
+    .hl-card{background:var(--grey);border:1px solid #1e2530;overflow:hidden;cursor:pointer;transition:border-color .25s,transform .25s;position:relative;text-decoration:none;display:block}
+    .hl-card:hover{border-color:rgba(253,187,48,.4);transform:translateY(-4px)}
+    .hl-card.top{border-color:rgba(134,0,56,.4)}
+    .hl-card.top:hover{border-color:var(--gold)}
+
+    /* Thumbnail */
+    .hl-thumb{height:185px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0f1520,#1a2535)}
+    .hl-thumb-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+    .hl-thumb-emoji{font-size:4.5rem;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6));transition:transform .3s;user-select:none}
+    .hl-card:hover .hl-thumb-emoji{transform:scale(1.12)}
+    .hl-thumb-num{position:absolute;right:-10px;bottom:-15px;font-family:'Bebas Neue',sans-serif;font-size:8rem;color:rgba(253,187,48,.05);line-height:1;user-select:none}
+    .hl-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,16,.7) 0%,transparent 50%)}
+
+    /* Play button */
+    .hl-play{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      width:54px;height:54px;border-radius:50%;
+      background:rgba(255,0,0,.85);border:2px solid rgba(255,255,255,.3);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.3rem;transition:all .25s;
+      box-shadow:0 4px 20px rgba(255,0,0,.4);
+    }
+    .hl-card:hover .hl-play{background:rgba(255,0,0,1);transform:translate(-50%,-50%) scale(1.1);box-shadow:0 6px 28px rgba(255,0,0,.6)}
+
+    /* Badges */
+    .hl-rank{position:absolute;top:10px;left:10px;background:var(--wine);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.08em;padding:2px 10px}
+    .hl-rank.gold-badge{background:var(--gold);color:var(--navy)}
+    .hl-tag-badge{position:absolute;top:10px;right:10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;background:rgba(8,12,16,.75);border:1px solid rgba(253,187,48,.3);color:var(--gold)}
+
+    /* Card body */
+    .hl-body{padding:1.2rem 1.4rem 1.4rem}
+    .hl-cat{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+    .hl-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;line-height:1.05;color:var(--light);margin-bottom:.4rem}
+    .hl-desc{font-family:'Barlow',sans-serif;font-size:.82rem;color:rgba(244,240,232,.5);line-height:1.5;margin-bottom:.9rem}
+    .hl-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+    .hl-stat{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);line-height:1}
+    .hl-stat-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,240,232,.3)}
+    .hl-watch{display:inline-flex;align-items:center;gap:6px;background:rgba(255,0,0,.1);border:1px solid rgba(255,0,0,.3);color:rgba(244,240,232,.8);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .9rem;transition:all .2s}
+    .hl-card:hover .hl-watch{background:rgba(255,0,0,.2);border-color:rgba(255,0,0,.6);color:#fff}
+
+    /* FEATURED — big card spanning 2 cols */
+    .hl-card.featured{grid-column:span 2}
+    @media(max-width:700px){.hl-card.featured{grid-column:span 1}}
+    .hl-card.featured .hl-thumb{height:260px}
+    .hl-card.featured .hl-thumb-emoji{font-size:6rem}
+    .hl-card.featured .hl-title{font-size:1.9rem}
+
+    /* DIVIDER between sections */
+    .section-divider{display:flex;align-items:center;gap:1rem;margin:3rem 0 2rem}
+    .sd-line{flex:1;height:1px;background:linear-gradient(to right,var(--gold),transparent)}
+    .sd-line.r{background:linear-gradient(to left,var(--gold),transparent)}
+    .sd-label{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.15em;color:var(--gold);white-space:nowrap}
+
+    /* STATS BAR */
+    .stats-bar{background:var(--navy);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);padding:1.8rem 5vw;display:flex;justify-content:center;gap:4rem;flex-wrap:wrap}
+    .sb-item{text-align:center}
+    .sb-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--gold);line-height:1}
+    .sb-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,240,232,.3);margin-top:3px}
+
+    /* SEARCH BOX */
+    .search-wrap{padding:2rem 5vw;max-width:640px;margin:0 auto}
+    .search-lbl{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;display:block}
+    .search-row{display:flex;gap:6px}
+    .search-input{flex:1;background:var(--grey);border:1px solid #2a3040;color:var(--light);font-family:'Barlow Condensed',sans-serif;font-size:1rem;padding:.65rem 1rem;outline:none;transition:border-color .2s}
+    .search-input:focus{border-color:var(--gold)}
+    .search-input::placeholder{color:rgba(244,240,232,.2)}
+    .search-btn{background:var(--wine);border:none;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;padding:.65rem 1.4rem;cursor:pointer;transition:background .2s;white-space:nowrap}
+    .search-btn:hover{background:#a0003f}
+
+    /* FOOTER */
+    footer{background:#000;border-top:1px solid #0f1520;padding:1.5rem 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .ft-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem}
+    .ft-name span{color:var(--gold)}
+    .ft-note{font-size:.68rem;color:rgba(244,240,232,.18)}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+    .reveal.on{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">THE BEARD</a>
+  <a class="nav-back" href="index.html">← Fan Page</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-c">
+    <div class="hero-eyebrow">James Harden · Career Highlights</div>
+    <div class="hero-title">THE<br><span>HIGHLIGHTS</span></div>
+    <div class="hero-sub">61-Point Games · 10-Assist Nights · MVP Moments · Cavs Era</div>
+    <div class="hero-div"></div>
+    <div class="hero-yt-note"><span class="yt-icon">▶</span> Each card opens the highlight on YouTube</div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="sb-item"><div class="sb-num">61</div><div class="sb-lbl">Career High Points</div></div>
+  <div class="sb-item"><div class="sb-num">17</div><div class="sb-lbl">Career High Assists</div></div>
+  <div class="sb-item"><div class="sb-num">24.7</div><div class="sb-lbl">Career PPG</div></div>
+  <div class="sb-item"><div class="sb-num">7.3</div><div class="sb-lbl">Career APG</div></div>
+  <div class="sb-item"><div class="sb-num">30.4</div><div class="sb-lbl">MVP Season PPG</div></div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <span class="search-lbl">Search any Harden highlight on YouTube</span>
+  <div class="search-row">
+    <input class="search-input" id="searchInput" placeholder="e.g. step-back three vs Warriors..." onkeydown="if(event.key==='Enter')searchYT()"/>
+    <button class="search-btn" onclick="searchYT()">▶ SEARCH</button>
+  </div>
+</div>
+
+<!-- FILTER TABS -->
+<div class="filter-wrap">
+  <button class="filter-btn active" onclick="filterCards('all',this)">All</button>
+  <button class="filter-btn" onclick="filterCards('scoring',this)">🔥 Scoring</button>
+  <button class="filter-btn" onclick="filterCards('assists',this)">🎯 Assists</button>
+  <button class="filter-btn" onclick="filterCards('cavs',this)">🏀 Cavs Era</button>
+  <button class="filter-btn" onclick="filterCards('mvp',this)">🏆 MVP Era</button>
+  <button class="filter-btn" onclick="filterCards('playoffs',this)">⚔️ Playoffs</button>
+  <button class="filter-btn" onclick="filterCards('stepback',this)">💫 Step-Backs</button>
+</div>
+
+<!-- HIGHLIGHTS GRID -->
+<section class="grid-section">
+  <div class="section-label">Most Watched</div>
+  <div class="section-title">LEGENDARY MOMENTS</div>
+  <div class="highlights-grid" id="highlightsGrid"></div>
+</section>
+
+<footer>
+  <div class="ft-name">JAMES <span>HARDEN</span> · HIGHLIGHTS</div>
+  <div class="ft-note">Fan page · Highlights open on YouTube · Not affiliated with the NBA or James Harden</div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════
+// HIGHLIGHT DATA
+// Each ytQuery is used to build a YouTube search URL
+// ═══════════════════════════════════════════════════
+const HIGHLIGHTS = [
+  {
+    id:1, featured:true, rank:'#1 MOMENT',
+    category:['scoring'],
+    emoji:'🔥', num:'61',
+    cat:'Career High',
+    title:'61 POINTS vs San Antonio Spurs',
+    desc:'January 23, 2019 — Harden drops a career-high 61 points on the Spurs without a single overtime period. One of the greatest individual scoring performances in NBA history.',
+    stat:'61', statLbl:'Points',
+    tag:'Career High',
+    ytQuery:'James Harden 61 points Spurs 2019 full highlights',
+  },
+  {
+    id:2, featured:false, rank:'#2',
+    category:['scoring','mvp'],
+    emoji:'💥', num:'60',
+    cat:'MVP Season',
+    title:'60 PTS, 10 AST vs Magic',
+    desc:'Nov 30, 2019 — A 60-10 masterpiece. One of only 4 players in NBA history with a 60-point, 10-assist game. Pure Harden.',
+    stat:'60+10', statLbl:'Pts / Ast',
+    tag:'Historic',
+    ytQuery:'James Harden 60 points 10 assists Magic 2019 highlights',
+  },
+  {
+    id:3, featured:false, rank:'#3',
+    category:['scoring','mvp'],
+    emoji:'🌟', num:'58',
+    cat:'MVP Era',
+    title:'58 POINTS vs Knicks',
+    desc:'Feb 2, 2019 — Harden goes for 58 in Madison Square Garden, one of the most iconic arenas in basketball. The Garden belonged to The Beard.',
+    stat:'58', statLbl:'Points',
+    tag:'MSG Classic',
+    ytQuery:'James Harden 58 points Knicks MSG 2019 highlights',
+  },
+  {
+    id:4, featured:false, rank:null,
+    category:['assists'],
+    emoji:'🎯', num:'17',
+    cat:'Assist Record',
+    title:'17 ASSISTS — CAREER HIGH',
+    desc:'Harden ties his career-high with 17 dimes — the playmaking edition. The Beard as a pure point guard is just as dangerous as scorer Harden.',
+    stat:'17', statLbl:'Assists',
+    tag:'Playmaker',
+    ytQuery:'James Harden 17 assists career high highlights',
+  },
+  {
+    id:5, featured:false, rank:null,
+    category:['assists'],
+    emoji:'👀', num:'10',
+    cat:'Top 10 Assists',
+    title:'TOP 10 ASSISTS OF ALL TIME',
+    desc:'A compilation of the most insane dimes Harden has ever thrown — no-looks, behind-the-backs, full-court finds. Pure vision.',
+    stat:'7,398+', statLbl:'Career Assists',
+    tag:'Must Watch',
+    ytQuery:'James Harden top 10 best assists career compilation',
+  },
+  {
+    id:6, featured:false, rank:null,
+    category:['stepback'],
+    emoji:'💫', num:'∞',
+    cat:'Signature Move',
+    title:'THE STEP-BACK THREE — BEST OF',
+    desc:'The most unstoppable shot in basketball. Nobody has ever mastered the step-back three like Harden. This compilation will make you understand why defenders just give up.',
+    stat:'3,993+', statLbl:'Career 3PM',
+    tag:'Iconic',
+    ytQuery:'James Harden best step-back three pointers compilation',
+  },
+  {
+    id:7, featured:false, rank:null,
+    category:['mvp','scoring'],
+    emoji:'🏆', num:'36',
+    cat:'2017–18 MVP Season',
+    title:'MVP SEASON HIGHLIGHTS 2018',
+    desc:'The year nobody could stop him. Harden won MVP averaging 30.4 PPG. This is the full story of that dominant season in Houston.',
+    stat:'30.4', statLbl:'PPG (MVP Yr)',
+    tag:'MVP',
+    ytQuery:'James Harden MVP season 2018 full season highlights best plays',
+  },
+  {
+    id:8, featured:false, rank:null,
+    category:['scoring','mvp'],
+    emoji:'🔴', num:'36',
+    cat:'32-Game Streak',
+    title:'32 STRAIGHT 30+ POINT GAMES',
+    desc:'From Jan–March 2019, Harden scored 30+ points in 32 consecutive games — the 2nd longest streak in NBA history behind Wilt Chamberlain.',
+    stat:'32', statLbl:'Game Streak',
+    tag:'Historic',
+    ytQuery:'James Harden 32 consecutive 30 point games streak highlights 2019',
+  },
+  {
+    id:9, featured:false, rank:null,
+    category:['playoffs'],
+    emoji:'⚔️', num:'45',
+    cat:'2018 Playoffs',
+    title:'45 POINTS vs Warriors — Playoffs',
+    desc:'Taking on the Golden State dynasty. Harden drops 45 in the playoffs against the Warriors to keep Houston alive. Pure clutch.',
+    stat:'45', statLbl:'Playoff Points',
+    tag:'Playoff Run',
+    ytQuery:'James Harden 45 points Warriors playoffs 2018 highlights',
+  },
+  {
+    id:10, featured:false, rank:null,
+    category:['playoffs'],
+    emoji:'🔥', num:'36',
+    cat:'Game 6 Classic',
+    title:'HARDEN PLAYOFF CLUTCH MOMENTS',
+    desc:'17 straight playoff seasons means a lifetime of clutch moments. This compilation covers his best postseason performances across every team.',
+    stat:'17', statLbl:'Playoff Seasons',
+    tag:'Clutch',
+    ytQuery:'James Harden best playoff clutch moments highlights compilation',
+  },
+  {
+    id:11, featured:false, rank:null,
+    category:['cavs'],
+    emoji:'🏀', num:'19',
+    cat:'Cavs Era 2026',
+    title:'HARDEN IN CLEVELAND — Best Plays',
+    desc:'The Beard in wine & gold. His best moments since joining the Cleveland Cavaliers — dimes to Mitchell, step-backs, and that 50% three-point shooting.',
+    stat:'8-1', statLbl:'CLE Record',
+    tag:'Current',
+    ytQuery:'James Harden Cleveland Cavaliers 2026 highlights best plays',
+  },
+  {
+    id:12, featured:false, rank:null,
+    category:['cavs','assists'],
+    emoji:'🤝', num:'8',
+    cat:'Harden × Mitchell',
+    title:'HARDEN & MITCHELL DUO HIGHLIGHTS',
+    desc:'The most lethal backcourt in the East. Harden finding Donovan Mitchell in transition, off pick-and-rolls, and in the clutch. The chemistry is real.',
+    stat:'8.0', statLbl:'APG w/ CLE',
+    tag:'Duo',
+    ytQuery:'James Harden Donovan Mitchell Cavaliers duo highlights 2026',
+  },
+  {
+    id:13, featured:false, rank:null,
+    category:['stepback','scoring'],
+    emoji:'🎪', num:'4',
+    cat:'Signature Shots',
+    title:'HARDEN\'S BEST STEP-BACK 3s IN 2025–26',
+    desc:'This season\'s most ridiculous step-back threes — including that one against the Celtics that went in from the logo. You know the one.',
+    stat:'50%', statLbl:'3PT% w/ CLE',
+    tag:'This Season',
+    ytQuery:'James Harden step back three 2025 2026 season best shots',
+  },
+  {
+    id:14, featured:false, rank:null,
+    category:['scoring'],
+    emoji:'🌙', num:'50',
+    cat:'50-Point Club',
+    title:'EVERY 50+ POINT GAME — RANKED',
+    desc:'Harden has had more 50-point games than almost anyone in the modern NBA era. All of them, ranked and compiled in one place.',
+    stat:'50+', statLbl:'Pt Games',
+    tag:'Elite',
+    ytQuery:'James Harden all 50 point games ranked compilation',
+  },
+  {
+    id:15, featured:false, rank:null,
+    category:['assists','stepback'],
+    emoji:'🎬', num:'∞',
+    cat:'Best of the Best',
+    title:'TOP 50 PLAYS OF HARDEN\'S CAREER',
+    desc:'The definitive career highlight reel — scoring, passing, step-backs, and the moments that defined one of the best offensive players in NBA history.',
+    stat:'29,327', statLbl:'Career Points',
+    tag:'Must Watch',
+    ytQuery:'James Harden top 50 career plays highlights best moments',
+  },
+];
+
+// ═══════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════
+let activeFilter = 'all';
+
+function ytURL(query) {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+}
+
+function renderCards(shoes) {
+  const grid = document.getElementById('highlightsGrid');
+  grid.innerHTML = shoes.map((h, i) => `
+    <a class="hl-card ${h.featured ? 'featured' : ''} ${h.rank ? 'top' : ''} reveal"
+       href="${ytURL(h.ytQuery)}"
+       target="_blank" rel="noopener"
+       style="animation-delay:${i * 55}ms">
+      <div class="hl-thumb">
+        <div class="hl-thumb-bg">
+          <div class="hl-thumb-emoji">${h.emoji}</div>
+        </div>
+        <div class="hl-thumb-num">${h.num}</div>
+        <div class="hl-overlay"></div>
+        <div class="hl-play">▶</div>
+        ${h.rank ? `<div class="hl-rank ${h.rank === '#1 MOMENT' ? 'gold-badge' : ''}">${h.rank}</div>` : ''}
+        <div class="hl-tag-badge">${h.tag}</div>
+      </div>
+      <div class="hl-body">
+        <div class="hl-cat">${h.cat}</div>
+        <div class="hl-title">${h.title}</div>
+        <div class="hl-desc">${h.desc}</div>
+        <div class="hl-meta">
+          <div>
+            <div class="hl-stat">${h.stat}</div>
+            <div class="hl-stat-lbl">${h.statLbl}</div>
+          </div>
+          <div class="hl-watch"><span style="color:#ff4444">▶</span> Watch on YouTube</div>
+        </div>
+      </div>
+    </a>
+  `).join('');
+
+  // Re-observe
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 55);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.hl-card.reveal').forEach(el => io.observe(el));
+}
+
+function filterCards(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat === 'all'
+    ? HIGHLIGHTS
+    : HIGHLIGHTS.filter(h => h.category.includes(cat));
+  renderCards(filtered);
+  document.getElementById('highlightsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function searchYT() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  const url = `https://www.youtube.com/results?search_query=${encodeURIComponent('James Harden ' + q)}`;
+  window.open(url, '_blank');
+}
+
+// Init
+renderCards(HIGHLIGHTS);
+</script>
+</body>
+</html>

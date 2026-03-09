@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>THE BEARD'S KICKS — Harden Shoe Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --wine:#860038;--gold:#FDBB30;--navy:#041E42;
+      --dark:#080c10;--grey:#111418;--grey2:#1a1f26;
+      --light:#f4f0e8;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--dark);color:var(--light);font-family:'Barlow',sans-serif;overflow-x:hidden;min-height:100vh}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.8rem 5vw;display:flex;align-items:center;justify-content:space-between;background:rgba(4,12,22,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(253,187,48,.1)}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.1em;color:var(--gold);text-decoration:none}
+    .nav-back{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,240,232,.45);text-decoration:none;transition:color .2s}
+    .nav-back:hover{color:var(--gold)}
+
+    /* HERO */
+    .kicks-hero{margin-top:52px;padding:4rem 5vw 2rem;position:relative;overflow:hidden}
+    .kicks-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(134,0,56,.2) 0%,transparent 70%),var(--dark)}
+    .kicks-hero-c{position:relative;z-index:1;text-align:center}
+    .kh-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+    .kh-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,10vw,7rem);line-height:.9;color:var(--light)}
+    .kh-title span{color:var(--gold)}
+    .kh-sub{font-family:'Barlow Condensed',sans-serif;font-size:clamp(.9rem,2vw,1.1rem);letter-spacing:.15em;text-transform:uppercase;color:rgba(244,240,232,.35);margin-top:.8rem}
+    .kh-stats{display:flex;justify-content:center;gap:3rem;margin-top:2rem;flex-wrap:wrap}
+    .khs-item{text-align:center}
+    .khs-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--gold);line-height:1}
+    .khs-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,240,232,.35);margin-top:2px}
+
+    /* FILTER TABS */
+    .filter-wrap{padding:1.5rem 5vw;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+    .filter-btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;padding:.45rem 1rem;background:var(--grey);border:1px solid #1e2530;color:rgba(244,240,232,.45);cursor:pointer;transition:all .2s}
+    .filter-btn:hover{border-color:var(--gold);color:var(--gold)}
+    .filter-btn.active{background:var(--wine);border-color:var(--wine);color:#fff}
+
+    /* CAROUSEL */
+    .carousel-section{padding:0 5vw 5rem}
+    .carousel-wrap{position:relative}
+    .carousel-track-outer{overflow:hidden;border-radius:0}
+    .carousel-track{display:flex;gap:16px;transition:transform .45s cubic-bezier(.25,.1,.25,1);will-change:transform;padding:4px 0 20px}
+
+    /* SHOE CARD */
+    .shoe-card{
+      flex-shrink:0;width:280px;background:var(--grey);
+      position:relative;overflow:hidden;cursor:pointer;
+      border:1px solid #1e2530;
+      transition:border-color .25s, transform .25s;
+    }
+    .shoe-card:hover{border-color:rgba(253,187,48,.3);transform:translateY(-4px)}
+    .shoe-card.featured{border-color:var(--gold)}
+
+    /* Image area */
+    .shoe-img-wrap{
+      height:200px;position:relative;overflow:hidden;
+      background:linear-gradient(135deg,#0f1520 0%,#1a2030 100%);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .shoe-img-bg{
+      position:absolute;inset:0;
+      opacity:.08;
+    }
+    .shoe-num-bg{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:11rem;color:rgba(253,187,48,.06);
+      position:absolute;bottom:-2rem;right:-1rem;line-height:1;user-select:none;
+    }
+    .shoe-emoji{font-size:5rem;position:relative;z-index:1;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5));transition:transform .3s}
+    .shoe-card:hover .shoe-emoji{transform:scale(1.08) rotate(-4deg)}
+    .shoe-year-badge{
+      position:absolute;top:12px;left:12px;
+      background:var(--wine);color:#fff;
+      font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.1em;
+      padding:2px 10px;
+    }
+    .shoe-featured-badge{
+      position:absolute;top:12px;right:12px;
+      background:var(--gold);color:var(--navy);
+      font-family:'Bebas Neue',sans-serif;font-size:.72rem;letter-spacing:.12em;
+      padding:2px 8px;
+    }
+    .shoe-colorway-dots{
+      position:absolute;bottom:10px;left:12px;
+      display:flex;gap:5px;
+    }
+    .cdot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+
+    /* Card body */
+    .shoe-body{padding:1.2rem 1.4rem 1.4rem}
+    .shoe-name{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;line-height:1;color:var(--light);margin-bottom:.2rem}
+    .shoe-colorway{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+    .shoe-desc{font-family:'Barlow',sans-serif;font-size:.82rem;color:rgba(244,240,232,.5);line-height:1.5;margin-bottom:1rem}
+    .shoe-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+    .shoe-tag{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;background:var(--dark);border:1px solid #2a3040;color:rgba(244,240,232,.4)}
+    .shoe-tag.hot{border-color:rgba(134,0,56,.4);color:var(--wine)}
+    .shoe-tag.new{border-color:rgba(253,187,48,.4);color:var(--gold)}
+    .shoe-footer{display:flex;align-items:center;justify-content:space-between;padding-top:.8rem;border-top:1px solid #1e2530}
+    .shoe-price{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);line-height:1}
+    .shoe-price small{font-size:.75rem;color:rgba(244,240,232,.3);font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em}
+    .shoe-buy{
+      display:inline-flex;align-items:center;gap:5px;
+      background:var(--wine);color:#fff;
+      font-family:'Barlow Condensed',sans-serif;font-weight:700;
+      font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+      padding:.45rem .9rem;text-decoration:none;
+      transition:background .2s;border:none;cursor:pointer;
+    }
+    .shoe-buy:hover{background:#a0003f}
+
+    /* CAROUSEL CONTROLS */
+    .carousel-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.5rem}
+    .carr-btn{
+      width:42px;height:42px;background:var(--grey);border:1px solid #2a3040;
+      color:rgba(244,240,232,.6);font-size:1.2rem;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      transition:all .2s;
+    }
+    .carr-btn:hover{background:var(--grey2);border-color:var(--gold);color:var(--gold)}
+    .carr-btn:disabled{opacity:.2;cursor:not-allowed}
+    .carr-dots{display:flex;gap:6px}
+    .carr-dot{width:6px;height:6px;border-radius:1px;background:#2a3040;cursor:pointer;transition:all .25s}
+    .carr-dot.active{width:20px;background:var(--gold)}
+
+    /* FEATURED SECTION — Vol.10 spotlight */
+    .spotlight{padding:3rem 5vw;background:var(--navy);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+    .spotlight-inner{max-width:860px;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+    @media(max-width:640px){.spotlight-inner{grid-template-columns:1fr;text-align:center}}
+    .spot-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+    .spot-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:.9;margin-bottom:.8rem}
+    .spot-title span{color:var(--gold)}
+    .spot-desc{font-size:.9rem;color:rgba(244,240,232,.55);line-height:1.65;margin-bottom:1.2rem}
+    .spot-features{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem}
+    .spot-feat{display:flex;align-items:center;gap:.6rem;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;color:rgba(244,240,232,.6)}
+    .spot-feat::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0}
+    .spot-price{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);line-height:1;margin-bottom:1rem}
+    .spot-btn{display:inline-block;background:var(--wine);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.1em;padding:.7rem 2rem;text-decoration:none;transition:background .2s}
+    .spot-btn:hover{background:#a0003f}
+    .spot-visual{display:flex;align-items:center;justify-content:center}
+    .spot-shoe{font-size:10rem;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(134,0,56,.4))}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(-5deg)}}
+    .spot-badge-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .spot-badge{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;background:rgba(253,187,48,.12);border:1px solid rgba(253,187,48,.3);color:var(--gold)}
+
+    /* TIMELINE */
+    .timeline-section{padding:4rem 5vw}
+    .tl-s-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+    .tl-s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:2rem}
+    .timeline{display:flex;gap:1px;overflow-x:auto;padding-bottom:8px}
+    .timeline::-webkit-scrollbar{height:2px}
+    .timeline::-webkit-scrollbar-thumb{background:var(--gold)}
+    .tl-item{flex-shrink:0;width:130px;background:var(--grey);padding:1.2rem 1rem;border-bottom:3px solid transparent;transition:border-color .2s,background .2s;cursor:default;text-align:center}
+    .tl-item:hover{border-color:var(--gold);background:var(--grey2)}
+    .tl-item.current{border-color:var(--wine);background:rgba(134,0,56,.1)}
+    .tl-vol{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);line-height:1}
+    .tl-year{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,240,232,.3);margin:.2rem 0}
+    .tl-name{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;color:rgba(244,240,232,.55);line-height:1.3}
+    .tl-item.current .tl-name{color:var(--light)}
+
+    /* AFFILIATE NOTICE */
+    .aff-note{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;color:rgba(244,240,232,.2);text-align:center;padding:1rem 5vw;line-height:1.5}
+    .aff-note a{color:rgba(253,187,48,.4);text-decoration:none}
+
+    /* FOOTER */
+    footer{background:#000;border-top:1px solid #0f1520;padding:1.5rem 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .ft-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.06em}
+    .ft-name span{color:var(--gold)}
+    .ft-note{font-size:.68rem;color:rgba(244,240,232,.18)}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+    .reveal.on{opacity:1;transform:translateY(0)}
+
+    @media(max-width:600px){.nav-links{display:none}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">THE BEARD</a>
+  <div style="display:flex;gap:1.5rem;align-items:center">
+    <a class="nav-back" href="highlights.html" style="color:rgba(255,60,60,.6)">▶ Highlights</a>
+    <a class="nav-back" href="index.html">← Fan Page</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="kicks-hero">
+  <div class="kicks-hero-bg"></div>
+  <div class="kicks-hero-c">
+    <div class="kh-eyebrow">adidas × James Harden · Since 2015</div>
+    <div class="kh-title">THE BEARD'S<br><span>KICKS</span></div>
+    <div class="kh-sub">10 Signature Shoes · One Legendary Career</div>
+    <div class="kh-stats">
+      <div class="khs-item"><div class="khs-num">10</div><div class="khs-lbl">Signature Models</div></div>
+      <div class="khs-item"><div class="khs-num">$200M</div><div class="khs-lbl">adidas Deal Value</div></div>
+      <div class="khs-item"><div class="khs-num">2015</div><div class="khs-lbl">Partnership Start</div></div>
+      <div class="khs-item"><div class="khs-num">$160</div><div class="khs-lbl">Retail Price</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOL.10 SPOTLIGHT -->
+<section class="spotlight">
+  <div class="spotlight-inner">
+    <div>
+      <div class="spot-eyebrow">Latest Drop · Dec 15, 2025</div>
+      <div class="spot-title">HARDEN<br><span>VOL. 10</span></div>
+      <div class="spot-badge-row">
+        <span class="spot-badge">🔥 Current Model</span>
+        <span class="spot-badge">LIGHTBOOST</span>
+        <span class="spot-badge">10 Year Milestone</span>
+      </div>
+      <div class="spot-desc">Celebrating a decade of Harden x adidas. The Vol. 10 blends performance and lifestyle — full-length LIGHTBOOST cushioning, radial traction, and a molded upper Harden personally refined. Launched in the "Imma Be a Star" colorway.</div>
+      <div class="spot-features">
+        <div class="spot-feat">Full-length LIGHTBOOST — lighter + greater energy return</div>
+        <div class="spot-feat">Radial traction pattern for Harden's signature step-back</div>
+        <div class="spot-feat">Molded ripple-texture shell — futuristic mid-cut design</div>
+        <div class="spot-feat">Available: Black/Silver, "Imma Be a Star", Year of the Horse</div>
+      </div>
+      <div class="spot-price">$160 <small style="font-family:'Barlow Condensed',sans-serif;font-size:.9rem;color:rgba(244,240,232,.3);letter-spacing:.05em">USD · adidas.com</small></div>
+      <a class="spot-btn" href="https://www.adidas.com/us/james_harden-shoes" target="_blank" rel="noopener">SHOP HARDEN VOL. 10 →</a>
+    </div>
+    <div class="spot-visual">
+      <div class="spot-shoe">👟</div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER TABS -->
+<div class="filter-wrap">
+  <button class="filter-btn active" onclick="filterShoes('all')">All Shoes</button>
+  <button class="filter-btn" onclick="filterShoes('current')">Current Rotation</button>
+  <button class="filter-btn" onclick="filterShoes('classic')">Greatest Hits</button>
+  <button class="filter-btn" onclick="filterShoes('limited')">Limited Editions</button>
+</div>
+
+<!-- CAROUSEL -->
+<section class="carousel-section">
+  <div class="carousel-wrap">
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carr-btn" id="btnPrev" onclick="slide(-1)">←</button>
+      <div class="carr-dots" id="carrDots"></div>
+      <button class="carr-btn" id="btnNext" onclick="slide(1)">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY TIMELINE -->
+<section class="timeline-section">
+  <div class="tl-s-label">Complete History</div>
+  <div class="tl-s-title">THE EVOLUTION</div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<div class="aff-note">
+  Links to adidas.com are for fan reference. Not affiliated with adidas or James Harden.<br>
+  For affiliate partnerships visit <a href="https://www.adidas.com/us/affiliate" target="_blank">adidas affiliate program</a> or <a href="https://affiliate-program.amazon.com" target="_blank">Amazon Associates</a>.
+</div>
+
+<footer>
+  <div class="ft-name">JAMES <span>HARDEN</span> · KICKS</div>
+  <div class="ft-note">Fan page · Not affiliated with adidas or James Harden · 2026</div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════
+// SHOE DATA
+// ═══════════════════════════════════════════════════
+const ALL_SHOES = [
+  {
+    id:1, vol:'Vol. 10', year:'2025–26', colorway:'Imma Be a Star',
+    desc:'10-year milestone shoe. Harden personally designed every detail. LIGHTBOOST + molded ripple shell.',
+    tags:['new','on-court','2026'], category:'current',
+    price:'$160', emoji:'👟',
+    colors:['#1a1a2e','#c0c0c0','#FDBB30'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:true,
+  },
+  {
+    id:2, vol:'Vol. 10', year:'2026', colorway:'Year of the Horse',
+    desc:'Chinese New Year edition. Maroon exterior, black bootie, gold piping, and faux horse hair at the heel.',
+    tags:['limited','sold-out'], category:'limited',
+    price:'$160', emoji:'🐴',
+    colors:['#860038','#000','#FDBB30'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:false,
+  },
+  {
+    id:3, vol:'Vol. 9', year:'2024–25', colorway:'Core Black',
+    desc:'Harden\'s go-to during his Clippers run. Sleek, futuristic, and subjectively one of the best-looking hoops shoes in the game.',
+    tags:['on-court','fan-fav'], category:'current',
+    price:'$130', emoji:'🖤',
+    colors:['#000','#333','#fff'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:false,
+  },
+  {
+    id:4, vol:'Vol. 9', year:'2025 FW', colorway:'Bright Royal',
+    desc:'Fall/Winter 2025 drop. Bold royal blue colorway — one of 7 FW25 releases. Eye-catching on court.',
+    tags:['limited'], category:'limited',
+    price:'$160', emoji:'💙',
+    colors:['#0047AB','#fff','#FDBB30'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:false,
+  },
+  {
+    id:5, vol:'Vol. 8', year:'2023–24', colorway:'Harden Personal',
+    desc:'Mid-cut with Lightstrike Pro. Known for its lightweight feel and the strongest traction of any Harden shoe.',
+    tags:['classic','fan-fav'], category:'classic',
+    price:'$120', emoji:'🔴',
+    colors:['#860038','#fff','#222'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:false,
+  },
+  {
+    id:6, vol:'Vol. 7', year:'2022–23', colorway:'LS Colorway',
+    desc:'Major design departure. Stripped back aesthetic, Lightstrike cushion. Divisive but respected.',
+    tags:['classic'], category:'classic',
+    price:'$110', emoji:'🟡',
+    colors:['#FDBB30','#fff','#000'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:false,
+  },
+  {
+    id:7, vol:'Vol. 6', year:'2021–22', colorway:'Houston Farewell',
+    desc:'Released as Harden left Houston. Emotional colorway. One of the most nostalgic Harden drops ever.',
+    tags:['classic','fan-fav'], category:'classic',
+    price:'$110', emoji:'🔴',
+    colors:['#c8102e','#fff','#002D62'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:false,
+  },
+  {
+    id:8, vol:'Vol. 5', year:'2020–21', colorway:'Geek Up',
+    desc:'Best seller of the line. Boost midsole, unique strap system. Still one of the most wearable off-court.',
+    tags:['best-seller','classic'], category:'classic',
+    price:'$100', emoji:'🟠',
+    colors:['#FF6B35','#fff','#000'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:false,
+  },
+  {
+    id:9, vol:'Vol. 4', year:'2019–20', colorway:'MVP Colorway',
+    desc:'Worn during the MVP season run. Lightstrike debut in the Harden line. Lighter than anything before it.',
+    tags:['classic','mvp'], category:'classic',
+    price:'$99', emoji:'🏆',
+    colors:['#FDBB30','#860038','#fff'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:false,
+  },
+  {
+    id:10, vol:'Vol. 1', year:'2016–17', colorway:'OG Black Gold',
+    desc:'Where it all started. Low-cut, Boost midsole, iconic toe cap. Launched Harden\'s signature legacy.',
+    tags:['og','classic'], category:'classic',
+    price:'$150', emoji:'⭐',
+    colors:['#000','#FDBB30','#fff'],
+    link:'https://www.adidas.com/us/james_harden-shoes',
+    featured:false,
+  },
+];
+
+// ═══════════════════════════════════════════════════
+// CAROUSEL STATE
+// ═══════════════════════════════════════════════════
+let currentIdx = 0;
+let filteredShoes = [...ALL_SHOES];
+const VISIBLE = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
+const CARD_W = 280 + 16; // card width + gap
+
+function filterShoes(cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  filteredShoes = cat === 'all' ? [...ALL_SHOES] : ALL_SHOES.filter(s => s.category === cat);
+  currentIdx = 0;
+  renderCarousel();
+}
+
+function renderCarousel() {
+  const track = document.getElementById('carouselTrack');
+  track.innerHTML = filteredShoes.map(shoe => `
+    <div class="shoe-card ${shoe.featured ? 'featured' : ''}" data-id="${shoe.id}">
+      <div class="shoe-img-wrap">
+        <div class="shoe-num-bg">${shoe.vol.split('.')[1]?.trim() || '1'}</div>
+        <div class="shoe-emoji">${shoe.emoji}</div>
+        <div class="shoe-year-badge">${shoe.year}</div>
+        ${shoe.featured ? '<div class="shoe-featured-badge">⭐ CURRENT</div>' : ''}
+        <div class="shoe-colorway-dots">
+          ${shoe.colors.map(c => `<div class="cdot" style="background:${c}"></div>`).join('')}
+        </div>
+      </div>
+      <div class="shoe-body">
+        <div class="shoe-name">${shoe.vol}</div>
+        <div class="shoe-colorway">${shoe.colorway}</div>
+        <div class="shoe-desc">${shoe.desc}</div>
+        <div class="shoe-tags">
+          ${shoe.tags.map(t => `<span class="shoe-tag ${t==='new'?'new':t==='fan-fav'||t==='best-seller'?'hot':''}">${tagLabel(t)}</span>`).join('')}
+        </div>
+        <div class="shoe-footer">
+          <div class="shoe-price">${shoe.price}<br><small>retail</small></div>
+          <a class="shoe-buy" href="${shoe.link}" target="_blank" rel="noopener">Shop →</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  updateSlide();
+  buildDots();
+}
+
+function tagLabel(t) {
+  const map = {
+    'new':'🆕 New','on-court':'On Court','fan-fav':'Fan Fav','classic':'Classic',
+    'limited':'Limited','best-seller':'Best Seller','og':'OG','mvp':'MVP Era',
+    'sold-out':'Sold Out',
+  };
+  return map[t] || t;
+}
+
+function slide(dir) {
+  const maxIdx = Math.max(0, filteredShoes.length - VISIBLE);
+  currentIdx = Math.max(0, Math.min(currentIdx + dir, maxIdx));
+  updateSlide();
+}
+
+function updateSlide() {
+  const track = document.getElementById('carouselTrack');
+  track.style.transform = `translateX(-${currentIdx * CARD_W}px)`;
+  document.getElementById('btnPrev').disabled = currentIdx === 0;
+  document.getElementById('btnNext').disabled = currentIdx >= filteredShoes.length - VISIBLE;
+  updateDots();
+}
+
+function buildDots() {
+  const total = Math.max(1, filteredShoes.length - VISIBLE + 1);
+  document.getElementById('carrDots').innerHTML = Array.from({length: total}, (_,i) =>
+    `<div class="carr-dot ${i===0?'active':''}" onclick="goToSlide(${i})"></div>`
+  ).join('');
+}
+
+function goToSlide(i) {
+  currentIdx = i;
+  updateSlide();
+}
+
+function updateDots() {
+  document.querySelectorAll('.carr-dot').forEach((d,i) => {
+    d.classList.toggle('active', i === currentIdx);
+  });
+}
+
+// Touch/swipe support
+let touchStartX = 0;
+document.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX, {passive:true});
+document.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) slide(diff > 0 ? 1 : -1);
+}, {passive:true});
+
+// ═══════════════════════════════════════════════════
+// TIMELINE
+// ═══════════════════════════════════════════════════
+const TIMELINE = [
+  {vol:'Vol. 1', year:'2016', name:'The Origin'},
+  {vol:'Vol. 2', year:'2017', name:'Breakthrough'},
+  {vol:'Vol. 3', year:'2018', name:'MVP Era'},
+  {vol:'Vol. 4', year:'2019', name:'Lightstrike'},
+  {vol:'Vol. 5', year:'2020', name:'Best Seller'},
+  {vol:'Vol. 6', year:'2021', name:'Houston Farewell'},
+  {vol:'Vol. 7', year:'2022', name:'New Direction'},
+  {vol:'Vol. 8', year:'2023', name:'Lightstrike Pro'},
+  {vol:'Vol. 9', year:'2024', name:'Futuristic'},
+  {vol:'Vol. 10', year:'2025', name:'Legacy', current:true},
+];
+
+document.getElementById('timeline').innerHTML = TIMELINE.map(t => `
+  <div class="tl-item ${t.current?'current':''}">
+    <div class="tl-vol">${t.vol}</div>
+    <div class="tl-year">${t.year}</div>
+    <div class="tl-name">${t.name}${t.current?' 🔥':''}</div>
+  </div>
+`).join('');
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+renderCarousel();
+
+// Reveal observer
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*60);io.unobserve(e.target);}
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

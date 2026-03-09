@@ -1,0 +1,8 @@
+{
+  "name": "harden-fanpage",
+  "version": "1.0.0",
+  "description": "James Harden fan page - live scores, predictions, stat cards",
+  "type": "module",
+  "scripts": { "dev": "vercel dev" },
+  "dependencies": { "@vercel/kv": "^2.0.0" }
+}
